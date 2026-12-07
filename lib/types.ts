@@ -4,6 +4,7 @@ export type Currency =
   | "CNY"
   | "NZD"
   | "JPY"
+  | "KRW"
   | "EUR"
   | "GBP"
   | "CAD";
