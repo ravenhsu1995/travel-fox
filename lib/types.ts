@@ -24,6 +24,8 @@ export type MealBlock = {
   type: string;
   name: string;
   dishes?: string;
+  /** Map search text when the display name is not what Google Maps knows (e.g. the Korean name). */
+  mapQ?: string;
   cost?: string;
   costAmount?: number;
   costCurrency?: Currency;
@@ -36,6 +38,8 @@ export type SpotItem = {
   costAmount?: number;
   costCurrency?: Currency;
   desc?: string;
+  /** Map search text when the display name is not what Google Maps knows. */
+  mapQ?: string;
 };
 
 export type TimelineType = "transport" | "meal" | "spot";

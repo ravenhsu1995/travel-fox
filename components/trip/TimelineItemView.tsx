@@ -7,7 +7,8 @@ import MapButton from "./MapButton";
 
 function transportEmoji(tool: string): string {
   if (tool === "飛機") return "✈️";
-  if (tool === "高速船") return "🚢";
+  if (tool === "高速船" || tool === "船") return "🚢";
+  if (tool === "計程車") return "🚕";
   if (tool === "自駕") return "🚗";
   if (tool === "巴士" || tool === "利木津巴士") return "🚌";
   return "🚆";
@@ -82,7 +83,7 @@ export default function TimelineItemView({
 
         {normalizedItem.type === "meal" && normalizedItem.meal && (
           <div className="relative rounded-md bg-gold-pale p-2.5 pr-12 text-xs">
-            <MapButton href={googleMapUrl(normalizedItem.meal.name)} />
+            <MapButton href={googleMapUrl(normalizedItem.meal.mapQ || normalizedItem.meal.name)} />
             <div className="mb-1 flex items-center justify-between">
               <span className="font-bold text-gold">🍽 {normalizedItem.meal.type}</span>
             </div>
@@ -103,7 +104,7 @@ export default function TimelineItemView({
           const isMinimal = !s.desc && !s.cost && s.costAmount == null;
           return (
             <div className="relative rounded-md border border-line bg-card-pure p-2.5 pr-12 text-xs">
-              <MapButton href={googleMapUrl(s.name)} vCenter={isMinimal} />
+              <MapButton href={googleMapUrl(s.mapQ || s.name)} vCenter={isMinimal} />
               <div className="mt-0.5 font-bold text-ink">✨ {s.name}</div>
               {s.desc && <div className="mt-0.5 text-muted">{s.desc}</div>}
               <CostBadge
